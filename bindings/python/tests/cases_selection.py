@@ -48,10 +48,6 @@ _ONE_SAMPLE = {
 }
 # Supervised selectors take numeric targets only.
 _SUPERVISED = {
-    "check_dtype_object": (
-        "y must be numeric; a non-numeric target raises InvalidInputError without the "
-        "'Unknown label type' wording the check looks for"
-    ),
     "check_fit2d_1sample": (
         "one sample has one class; featrs' f_classif rejects it with 'only 1 unique "
         "class(es)', not the '1 class' wording the check looks for"
@@ -104,7 +100,6 @@ CASES = [
         lambda: featrs.SelectKBest(score_func="f_regression", k="all"),
         _X,
         y=_y_reg,
-        expected_failed_checks={"check_dtype_object": _SUPERVISED["check_dtype_object"]},
     ),
     Case(
         "SelectPercentile",
@@ -124,13 +119,11 @@ CASES = [
         lambda: featrs.MutualInformationSelector(k=2),
         _X,
         y=_y_class,
-        expected_failed_checks={"check_dtype_object": _SUPERVISED["check_dtype_object"]},
     ),
     Case(
         "MutualInformationSelector-regression",
         lambda: featrs.MutualInformationSelector(k=3, task="regression", n_neighbors=5),
         _X,
         y=_y_reg,
-        expected_failed_checks={"check_dtype_object": _SUPERVISED["check_dtype_object"]},
     ),
 ]
