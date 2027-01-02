@@ -43,12 +43,6 @@ _STRING_OUTPUT = (
     "{} returns String columns; scikit-learn's transformer checks compare outputs "
     "numerically (subtraction / assert_allclose), which cannot apply to strings"
 )
-_NUMERIC_TARGET = (
-    "featrs requires a numeric target: check_dtype_object passes string labels, which are "
-    "rejected with InvalidInputError ('expected Float64') rather than scikit-learn's "
-    "'Unknown label type' message"
-)
-
 _LOO_FIT_TRANSFORM = (
     "LeaveOneOutEncoder.fit_transform leaves each row's own target out of its encoding, "
     "so it differs from fit().transform() on purpose"
@@ -96,14 +90,12 @@ CASES = [
         featrs.TargetEncoder,
         _X,
         _y,
-        expected_failed_checks={"check_dtype_object": _NUMERIC_TARGET},
     ),
     Case(
         "TargetEncoder-unsmoothed",
         lambda: featrs.TargetEncoder(smooth=0.0),
         _X,
         _y,
-        expected_failed_checks={"check_dtype_object": _NUMERIC_TARGET},
     ),
     Case(
         "LeaveOneOutEncoder",
@@ -113,7 +105,6 @@ CASES = [
         # fit_transform leaves each row's own target out; transform does not.
         transform_matches_fit_transform=False,
         expected_failed_checks={
-            "check_dtype_object": _NUMERIC_TARGET,
             "check_transformer_general": _LOO_FIT_TRANSFORM,
             "check_transformer_data_not_an_array": _LOO_FIT_TRANSFORM,
         },
